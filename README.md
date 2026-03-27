@@ -1,8 +1,6 @@
 # steam-emoji-extractor-bot
 
-Simple bot that echos to any emoticon or sticker posted in a chat room with the url of that sticker/emoticon.
-
-All urls are prefixed with `'` to stop steam from bedding
+Simple bot that downloads all emoticons and stickers send to a chatroom it is in. It will in addition convert the .apng file for stickers to .gif, using apng2gif. 
 
 ## Usage
 
