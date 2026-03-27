@@ -1,5 +1,5 @@
 import SteamUser from 'steam-user'
-import { download, type Result } from './util.js'
+import { download, type Result } from './dl.js'
 import log from './logger.js'
 
 

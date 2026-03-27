@@ -8,7 +8,7 @@ import { convertPNGToGIF } from "./apng2gif.js";
 
 const streamPipeline = promisify(pipeline);
 
-const OUT_DIR = path.join(import.meta.dirname, '../output')
+const OUT_DIR = process.env.OUTPUT_FOLDER ?? path.join(import.meta.dirname, '../output')
 
 await tryMkdir(OUT_DIR)
 
