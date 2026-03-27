@@ -5,8 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "tsc && node dist/index.js",
-    "dev": "dotenvx run -- nodemon --watch src -e ts --exec \"pnpm run start || exit 1\""
+    "start": "tsc && dotenvx run -- node dist/index.js",
+    "dev": "nodemon --watch src -e ts --exec \"pnpm run start || exit 1\""
   },
   "license": "MIT",
   "packageManager": "pnpm@10.26.0",
