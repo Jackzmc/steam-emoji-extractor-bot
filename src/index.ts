@@ -1,13 +1,8 @@
 import SteamUser from 'steam-user'
-import Pino from 'pino'
-import type { IncomingChatMessage } from 'steam-user/components/chatroom.js'
+import { download, type Result } from './util.js'
+import log from './logger.js'
 
-const log = Pino({
-    level: "trace",
-    transport: {
-        target: "@mgcrea/pino-pretty-compact"
-    }
-})
+
 const client = new SteamUser()
 
 if(!process.env.STEAM_USER || !process.env.STEAM_PASS) throw new Error("Missing 'STEAM_USER' or 'STEAM_PASS' env")
@@ -28,22 +23,29 @@ client.chat.on("chatMessage", async (event) => {
     if(nodes.length > 0) {
         log.trace({ nodes }, "nodes")
 
-        const urls = nodes
-            .map(node => {
-                const result = checkNode(node)
-                if(!result) return null
-                log.trace({ result }, "got result")
-                // add ' so steam doesn't embed it
-                return `'${result.url}`
-            })
-            .filter(node => node != null)
+        // const urls = nodes
+        //     .map(node => {
+        //         const result = checkNode(node)
+        //         if(!result) return null
+        //         log.trace({ result }, "got result")
+        //         // add ' so steam doesn't embed it
+        //         return `'${result.url}`
+        //     })
+        //     .filter(node => node != null)
 
-        if(urls.length > 0) {
-            try {
-                await client.chat.sendChatMessage(event.chat_group_id, event.chat_id, urls.join("\n"))
-            } catch(err) {
-                log.error({}, "failed to reply", err)
-            }
+        // if(urls.length > 0) {
+        //     try {
+        //         await client.chat.sendChatMessage(event.chat_group_id, event.chat_id, urls.join("\n"))
+        //     } catch(err) {
+        //         log.error({}, "failed to reply", err)
+        //     }
+        // }
+
+        const entries = nodes.map(checkNode).filter(i => i != null)
+
+        for(const entry of entries) {
+            log.info({}, `${entry.type} ${entry.id} ${entry.url}`)
+            await download(entry)
         }
     }
 })
@@ -63,12 +65,6 @@ function checkNode(node: TagNode): Result | null {
         }
     }
     return null
-}
-
-interface Result {
-    type: "sticker" | "emoticon",
-    id: string,
-    url: string
 }
 
 type TagNode = {
