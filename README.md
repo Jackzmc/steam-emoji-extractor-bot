@@ -4,7 +4,7 @@ Simple bot that downloads all emoticons and stickers send to a chatroom it is in
 
 ## Usage
 
-1. Download precomiled **apng2gif** binary to `vendor/` folder
+1. Download precompiled **apng2gif** binary to `vendor/` folder
     * From official [sourceforge](https://sourceforge.net/projects/apng2gif/)
     * From [jackz/apng2gif releases](https://git.jackz.me/jackz/apng2gif/releases) 
     
