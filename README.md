@@ -1,7 +1,6 @@
 # steam-emoji-extractor-bot
 
-Simple bot that downloads all emoticons and stickers send to a chatroom it is in. It will in addition convert the .apng file for stickers to .gif, using apng2gif. 
-Simple steam bot that extracts emoticons and stickers sent to it, converting .apng to gifs (via apng2gif), for use in Discord / Fluxer / Stoat. 
+Simple steam bot that extracts emoticons and stickers sent to it for use in Discord / Fluxer / Stoat. Stickers are autoamtically converted to GIFs.
 
 ## Usage
 
@@ -20,7 +19,7 @@ Requires a steam account, ideally a dedicated bot account.
 You will need to provide a steam auth code, which defaults to sending to email on new accounts. Ensure no spaces when copying. 
 When you see _Logged in as <username> successfully_, it's ready to receive.
 
-Send any amount of emoticons and stickers to the logged in account in DMs or group chats, and it will download them all.
+Then, send any amount of emoticons and stickers to the logged in account in DMs or group chats, and it will download them all.
 
 ## Credits
 
